@@ -1,0 +1,42 @@
+{
+  "location": {
+    "name": "Ho Chi Minh City (Tan Son Nhat)",
+    "latitude": 10.7769,
+    "longitude": 106.7009
+  },
+  "data": {
+    "start_date": "2010-01-01",
+    "end_date": "2025-12-31",
+    "raw_path": "data/raw/hcm_hourly.csv",
+    "processed_path": "data/processed/hcm_processed.csv",
+    "scaler_path": "models/scaler.joblib",
+    "features": [
+      "temperature_2m",
+      "relative_humidity_2m",
+      "precipitation",
+      "surface_pressure",
+      "wind_speed_10m"
+    ],
+    "targets": [
+      "temperature_2m",
+      "precipitation"
+    ]
+  },
+  "model": {
+    "lookback_hours": 48,
+    "forecast_horizon": 24,
+    "train_ratio": 0.70,
+    "val_ratio": 0.15,
+    "test_ratio": 0.15,
+    "batch_size": 128,
+    "epochs": 20,
+    "learning_rate": 0.001,
+    "patience": 5,
+    "sequence_stride": 3,
+    "model_path": "models/cnn_bilstm_attention.pt"
+  },
+  "app": {
+    "heat_index_warning": 38.0,
+    "flood_rain_threshold_mm": 20.0
+  }
+}
